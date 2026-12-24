@@ -1,0 +1,11 @@
+# Daily expiry reminders (Cloudflare Pages cannot run cron jobs, GitHub can).
+# Needs repository secret CRON_SECRET and repository variable SITE_URL (e.g. https://buildora.pages.dev).
+name: reminders
+on:
+  schedule: [{ cron: "30 3 * * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ vars.SITE_URL }}/api/reminders"

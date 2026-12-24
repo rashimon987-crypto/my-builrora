@@ -1,0 +1,7 @@
+.git
+.wrangler
+node_modules
+*.sql
+api
+*.md
+wrangler.jsonc

@@ -144,7 +144,7 @@ const views = {
       ${about?.visible ? html`<div class="card"><h2>${about.title}</h2><p style="white-space:pre-line">${about.text}</p></div>` : ""}
       <div class="card"><h2>${contact?.title || "Contact us"}</h2>${contact?.visible && contact.text ? html`<p style="white-space:pre-line">${contact.text}</p>` : ""}
         ${sh.whatsapp ? html`<a class="btn wa" href="https://wa.me/91${sh.whatsapp}" target="_blank">Chat on WhatsApp</a> <a class="btn" href="tel:+91${sh.whatsapp}">Call ${sh.whatsapp}</a>` : html`<p>Contact details coming soon.</p>`}</div>
-      <div class="card"><button data-click="install">📲 Install this shop on your phone</button></div>`;
+      ${matchMedia("(display-mode: standalone)").matches ? "" : html`<div class="card"><button data-click="install">📲 Install this shop on your phone</button></div>`}`;
   },
 };
 let query = "";

@@ -1,8 +1,11 @@
-.git
-.wrangler
-node_modules
-*.sql
-api
-*.md
+worker.js
 wrangler.jsonc
+.assetsignore
+package.json
+README.md
+api
 functions
+.github
+*.sql
+node_modules
+

@@ -39,6 +39,7 @@ function appManifest(name, color, shop) {
 }
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; });
 clicks.install = async () => {
+  if (matchMedia("(display-mode: standalone)").matches) return alert("Already installed on this phone.");
   if (!installEvent) return alert("Open your browser menu (⋮ or Share) and choose 'Add to Home screen'.");
   installEvent.prompt();
   await installEvent.userChoice;
